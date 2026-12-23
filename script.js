@@ -331,7 +331,7 @@ function loadYoutubeBackground() {
   if (youtubeRequested) return;
   youtubeRequested = true;
   window.onYouTubeIframeAPIReady = () => {
-    youtubePlayer = new window.YT.Player('hero-youtube', {
+    youtubePlayer = new window.YT.Player('hero-youtube-player', {
       host: 'https://www.youtube-nocookie.com',
       videoId: 'ZY0RptTTSTs',
       playerVars: {
