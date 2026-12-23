@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#133c4a" />
+  <meta name="description" content="CliDemy is a colourful climate learning playground for curious children ages 3–8. Watch stories, meet Riya and explore the Earth." />
+  <title>CliDemy — The whole Earth is our playground</title>
+  <script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="assets/riya-wave-frames.png" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#top" aria-label="CliDemy home"><span class="brand-planet" aria-hidden="true">🌍</span><span><strong><span>Cli</span><em>Demy</em></strong><small>THE CLIMATE ACADEMY</small></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#worlds">Explore worlds</a><a href="#meet-riya">Meet Riya</a><a href="#play-lab">Play lab</a><a href="#videos">Watch stories</a><a href="#parents">For parents</a>
+      <a class="nav-button" href="#worlds">Let's play <span aria-hidden="true">✦</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <video id="hero-fallback" loop playsinline preload="auto" poster="assets/microbes-forest.jpg"><source src="https://clidemy.com/wp-content/themes/bizberg/hero.mp4" type="video/mp4" /></video>
+        <div id="hero-youtube" class="hero-youtube"></div>
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-doodle hero-doodle-one" aria-hidden="true">✦</div><div class="hero-doodle hero-doodle-two" aria-hidden="true">✳</div>
+      <button class="float-toy toy-hero-rainbow" type="button" data-float-sound="sun" aria-label="Play rainbow sound">🌈</button><button class="float-toy toy-hero-planet" type="button" data-float-sound="earth" aria-label="Play planet sound">🪐</button><button class="float-toy toy-hero-star" type="button" data-float-sound="jump" aria-label="Play star sound">⭐</button>
+      <div class="hero-content">
+        <div class="hero-pill"><span aria-hidden="true">🌱</span> A WORLD OF WONDER FOR AGES 3–8</div>
+        <h1 id="hero-title">The whole Earth<br />is our <span>playground!</span></h1>
+        <p>Come explore with Riya. Watch incredible stories, meet tiny planet helpers and discover big ideas through play.</p>
+        <div class="hero-actions"><a class="button button-yellow" href="#worlds">Start exploring <span aria-hidden="true">✦</span></a><button class="button button-glass hero-sound-button" id="hero-sound-toggle" type="button" aria-pressed="true">🔇 Turn video sound off</button><a class="button button-glass" href="https://www.youtube.com/watch?v=ZY0RptTTSTs" target="_blank" rel="noopener noreferrer"><span class="play-icon" aria-hidden="true">▶</span> Watch the full story</a></div>
+      </div>
+      <div class="hero-bottom"><div class="hero-quick"><span>🎬 <strong>Watch</strong> a story</span><span>🌎 <strong>Explore</strong> a world</span><span>✨ <strong>Play</strong> and learn</span></div><button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false">Pause background video</button></div>
+    </section>
+
+    <div class="play-ticker" aria-hidden="true"><div class="play-ticker-track"><span class="play-ticker-copy">🌻 WATCH &nbsp; ✦ &nbsp; WONDER &nbsp; 🌈 PLAY &nbsp; ✦ &nbsp; CARE &nbsp; 🦋 WATCH &nbsp; ✦ &nbsp; WONDER &nbsp; 🌈 PLAY &nbsp; ✦ &nbsp; CARE &nbsp; 🌻 WATCH &nbsp; ✦ &nbsp; WONDER &nbsp; 🌈 PLAY &nbsp; ✦ &nbsp; CARE &nbsp; 🦋 WATCH &nbsp; ✦ &nbsp; WONDER &nbsp; 🌈 PLAY &nbsp; ✦ &nbsp; CARE &nbsp;</span><span class="play-ticker-copy">🌻 WATCH &nbsp; ✦ &nbsp; WONDER &nbsp; 🌈 PLAY &nbsp; ✦ &nbsp; CARE &nbsp; 🦋 WATCH &nbsp; ✦ &nbsp; WONDER &nbsp; 🌈 PLAY &nbsp; ✦ &nbsp; CARE &nbsp; 🌻 WATCH &nbsp; ✦ &nbsp; WONDER &nbsp; 🌈 PLAY &nbsp; ✦ &nbsp; CARE &nbsp; 🦋 WATCH &nbsp; ✦ &nbsp; WONDER &nbsp; 🌈 PLAY &nbsp; ✦ &nbsp; CARE &nbsp;</span></div></div>
+
+    <section class="welcome-section section" id="welcome" aria-labelledby="welcome-title">
+      <button class="float-toy toy-welcome-flower" type="button" data-float-sound="sun" aria-label="Play flower sound">🌼</button><button class="float-toy toy-welcome-leaf" type="button" data-float-sound="microbe" aria-label="Play leaf sound">🍃</button>
+      <div class="welcome-copy"><p class="eyebrow">A HELLO FROM YOUR GUIDE</p><h2 id="welcome-title">Riya is ready<br />to <span>say hello!</span></h2><p>Meet your adventure buddy before you explore. Tap “Hi Riya!” to see her wave and hear her welcome.</p><button id="welcome-play" class="button button-dark" type="button" aria-pressed="false">👋 Hi Riya!</button><p id="welcome-status" class="welcome-status" role="status" aria-live="polite">Her video and sound start together when you tap.</p></div>
+      <div class="welcome-stage"><span class="welcome-stage-orbit" aria-hidden="true"></span><span class="welcome-stage-spark welcome-spark-one" aria-hidden="true">✦</span><span class="welcome-stage-spark welcome-spark-two" aria-hidden="true">✳</span><img id="welcome-poster" src="assets/instructor-girl.png" alt="Riya smiles and waves" loading="lazy" /><div id="welcome-animation" class="welcome-sprite" role="img" aria-label="Riya waves hello" hidden></div><audio id="welcome-audio" src="assets/riya-welcome.m4a" preload="auto"></audio><span class="welcome-stage-tag">👋 Hi, explorer!</span></div>
+    </section>
+
+    <section class="worlds-section section" id="worlds" aria-labelledby="worlds-title">
+      <button class="world-float world-float-butterfly" type="button" data-float-sound="sun" aria-label="Play butterfly sound">🦋</button><button class="world-float world-float-star" type="button" data-float-sound="earth" aria-label="Play star sound">⭐</button>
+      <div class="section-head"><p class="eyebrow">CHOOSE YOUR ADVENTURE</p><h2 id="worlds-title">Three worlds.<br /><span>Endless discoveries.</span></h2><p>Pick a place and jump into a real CliDemy video series!</p></div>
+      <div class="world-grid">
+        <article class="world-card world-forest"><a class="world-image" href="https://youtube.com/playlist?list=PLeEEENb773fA" target="_blank" rel="noopener noreferrer" aria-label="Watch all Microbes Forest episodes"><img src="assets/microbes-forest.jpg" alt="Riya with a friendly microbe and earthworm in a lively forest" loading="lazy" /><span class="world-number">WORLD 01 · 6 EPISODES</span><span class="world-emoji" aria-hidden="true">🦠</span></a><div class="world-content"><h3>Microbes Forest</h3><p>Meet Earth's tiniest clean-up crew.</p><a href="https://youtube.com/playlist?list=PLeEEENb773fA" target="_blank" rel="noopener noreferrer">Enter the forest <span aria-hidden="true">↗</span></a></div></article>
+        <article class="world-card world-solar"><a class="world-image" href="https://youtube.com/playlist?list=PLcvVUWwVpFJc" target="_blank" rel="noopener noreferrer" aria-label="Watch all Solar City episodes"><img src="assets/solar-city.jpg" alt="Riya points to blue solar panels in a bright town" loading="lazy" /><span class="world-number">WORLD 02 · 4 EPISODES</span><span class="world-emoji" aria-hidden="true">☀️</span></a><div class="world-content"><h3>Solar City</h3><p>See what sunshine can power.</p><a href="https://youtube.com/playlist?list=PLcvVUWwVpFJc" target="_blank" rel="noopener noreferrer">Visit the city <span aria-hidden="true">↗</span></a></div></article>
+        <article class="world-card world-ev"><a class="world-image" href="https://youtube.com/playlist?list=PLR69IizBBWqw" target="_blank" rel="noopener noreferrer" aria-label="Watch all EV Street episodes"><img src="assets/ev-street.jpg" alt="Riya waves beside a mint green electric car" loading="lazy" /><span class="world-number">WORLD 03 · 5 EPISODES</span><span class="world-emoji" aria-hidden="true">⚡</span></a><div class="world-content"><h3>EV Street</h3><p>Zoom into a cleaner way to go.</p><a href="https://youtube.com/playlist?list=PLR69IizBBWqw" target="_blank" rel="noopener noreferrer">Take a ride <span aria-hidden="true">↗</span></a></div></article>
+      </div>
+    </section>
+
+    <section class="episodes-section section" id="episodes" aria-labelledby="episodes-title">
+      <button class="float-toy toy-episodes-rocket" type="button" data-float-sound="jump" aria-label="Play rocket sound">🚀</button><button class="float-toy toy-episodes-microbe" type="button" data-float-sound="microbe" aria-label="Play microbe sound">🦠</button>
+      <div class="section-head"><p class="eyebrow">EVERY STORY, ONE TAP AWAY</p><h2 id="episodes-title">Pick your next<br /><span>episode!</span></h2><p>Choose a video below to watch it on CliDemy's YouTube channel.</p></div>
+      <div class="episode-grid">
+        <div class="episode-column episode-forest"><div class="episode-column-head"><span aria-hidden="true">🦠</span><div><small>6 LITTLE ADVENTURES</small><h3>Microbes Forest</h3></div></div><div class="episode-links"><a href="https://www.youtube.com/watch?v=ZY0RptTTSTs" target="_blank" rel="noopener noreferrer"><b>00</b><span>Meet the Cleanup Crew</span><i>▶</i></a><a href="https://www.youtube.com/watch?v=lswdWlgmhb4" target="_blank" rel="noopener noreferrer"><b>01</b><span>Food Waste Helpers</span><i>▶</i></a><a href="https://www.youtube.com/watch?v=eHvN1d0aoRI" target="_blank" rel="noopener noreferrer"><b>02</b><span>Managing Animal Waste</span><i>▶</i></a><a href="https://www.youtube.com/watch?v=kIE5AqADOw4" target="_blank" rel="noopener noreferrer"><b>03</b><span>Cleaning Wastewater</span><i>▶</i></a><a href="https://www.youtube.com/watch?v=_yKenFllMng" target="_blank" rel="noopener noreferrer"><b>04</b><span>Cleaning Toxins</span><i>▶</i></a><a href="https://www.youtube.com/watch?v=5FRuXrycfSM" target="_blank" rel="noopener noreferrer"><b>05</b><span>Cleaning Oil Spills</span><i>▶</i></a></div></div>
+        <div class="episode-column episode-solar"><div class="episode-column-head"><span aria-hidden="true">☀️</span><div><small>4 SUNNY STORIES</small><h3>Solar City</h3></div></div><div class="episode-links"><a href="https://www.youtube.com/watch?v=V8lT4P-3NBM" target="_blank" rel="noopener noreferrer"><b>00</b><span>Welcome to Solar Power</span><i>▶</i></a><a href="https://www.youtube.com/watch?v=UWM6HbEOJCk" target="_blank" rel="noopener noreferrer"><b>01</b><span>How Fast Is Solar Growing?</span><i>▶</i></a><a href="https://www.youtube.com/watch?v=nqXwUDOwyuc" target="_blank" rel="noopener noreferrer"><b>02</b><span>Solar Panels 101</span><i>▶</i></a><a href="https://www.youtube.com/watch?v=noxmkyPyX0g" target="_blank" rel="noopener noreferrer"><b>03</b><span>Rooftops or Solar Farms?</span><i>▶</i></a></div></div>
+        <div class="episode-column episode-ev"><div class="episode-column-head"><span aria-hidden="true">🚗</span><div><small>5 ELECTRIC RIDES</small><h3>EV Street</h3></div></div><div class="episode-links"><a href="https://www.youtube.com/watch?v=KUfd8R1_AHU" target="_blank" rel="noopener noreferrer"><b>00</b><span>All About Electric Cars</span><i>▶</i></a><a href="https://www.youtube.com/watch?v=feUTKGDW_EQ" target="_blank" rel="noopener noreferrer"><b>01</b><span>Electric vs Normal Cars</span><i>▶</i></a><a href="https://www.youtube.com/watch?v=9Uyd2uW4TI0" target="_blank" rel="noopener noreferrer"><b>02</b><span>EV Batteries Explained</span><i>▶</i></a><a href="https://www.youtube.com/watch?v=eSzeb08txN0" target="_blank" rel="noopener noreferrer"><b>03</b><span>Types of Electric Vehicles</span><i>▶</i></a><a href="https://www.youtube.com/watch?v=QPrW-0R-hdo" target="_blank" rel="noopener noreferrer"><b>04</b><span>3 Surprising EV Facts</span><i>▶</i></a></div></div>
+      </div>
+    </section>
+
+    <section class="riya-section section" id="meet-riya" aria-labelledby="riya-title">
+      <div class="riya-sun" aria-hidden="true"></div><div class="riya-star star-a" aria-hidden="true">✦</div><div class="riya-star star-b" aria-hidden="true">✳</div>
+      <div class="riya-grid">
+        <div class="riya-visual"><div class="riya-ring"></div><button class="riya-character" type="button" aria-label="Make Riya jump"><img class="riya-pose riya-pose-base" src="assets/instructor-girl.png" alt="" loading="lazy" /><img class="riya-pose riya-pose-jump" src="assets/instructor-girl-jump.png" alt="" loading="lazy" /></button><button class="riya-float riya-float-earth" type="button" data-float-sound="earth" aria-label="Play Earth sound">🌍</button><button class="riya-float riya-float-sun" type="button" data-float-sound="sun" aria-label="Play sunshine sound">☀️</button><button class="riya-float riya-float-leaf" type="button" data-float-sound="microbe" aria-label="Play nature sound">🌿</button><span class="riya-sticker sticker-one">🌿 Nature friend</span><span class="riya-sticker sticker-two">⭐ Curious mind</span></div>
+        <div class="riya-copy"><p class="eyebrow">YOUR ADVENTURE BUDDY</p><h2 id="riya-title">“Hi! I'm <span>Riya.</span>”</h2><p>I love asking “why?” and discovering the amazing things our planet can do. Let's learn together, one little adventure at a time!</p><div class="riya-traits"><span>🔍 Ask big questions</span><span>🌱 Love nature</span><span>🎮 Learn through play</span></div><a class="button button-dark" href="#play-lab">Play with Riya <span aria-hidden="true">✦</span></a></div>
+      </div>
+    </section>
+
+    <section class="lab-section section" id="play-lab" aria-labelledby="lab-title">
+      <div class="lab-stars" aria-hidden="true">✦ &nbsp; ✳ &nbsp; ✦</div>
+      <div class="section-head"><p class="eyebrow">THE HANDS-ON PLAY LAB</p><h2 id="lab-title">Tap it. Tilt it.<br /><span>Discover it!</span></h2><p>Touch a floating friend to uncover a tiny Earth fact. Move your pointer to make it dance!</p></div>
+      <div class="play-grid" role="group" aria-label="Interactive planet objects">
+        <button class="play-card earth-card is-selected" type="button" data-play="earth" aria-pressed="true"><span class="play-scene" aria-hidden="true"><span class="orbit orbit-earth"></span><span class="play-object earth-object"><span class="earth-land earth-land-one"></span><span class="earth-land earth-land-two"></span><span class="earth-spark">✦</span></span></span><span class="play-label">🌎 Our Earth</span><span class="play-hint">Give our planet a spin</span></button>
+        <button class="play-card sun-card" type="button" data-play="sun" aria-pressed="false"><span class="play-scene" aria-hidden="true"><span class="sun-rays"></span><span class="play-object sun-object"><span class="sun-cheeks"></span><span class="sun-smile"></span></span></span><span class="play-label">☀️ Super sunshine</span><span class="play-hint">Feel the sunny energy</span></button>
+        <button class="play-card microbe-card" type="button" data-play="microbe" aria-pressed="false"><span class="play-scene" aria-hidden="true"><span class="microbe-spikes"></span><span class="play-object microbe-object"><span class="microbe-eyes">● ●</span><span class="microbe-mouth">ᴗ</span></span></span><span class="play-label">🦠 Mighty microbe</span><span class="play-hint">Meet a tiny helper</span></button>
+      </div>
+      <div class="play-fact" id="play-fact" role="status" aria-live="polite"><span class="fact-icon" aria-hidden="true">🌎</span><p><strong>Did you know?</strong> Earth is our shared home. Plants, animals and people all have a place here!</p></div>
+    </section>
+
+    <section class="videos-section section" id="videos" aria-labelledby="videos-title">
+      <button class="float-toy toy-videos-light" type="button" data-float-sound="sun" aria-label="Play lightbulb sound">💡</button><button class="float-toy toy-videos-earth" type="button" data-float-sound="earth" aria-label="Play Earth sound">🌍</button>
+      <div class="videos-heading"><div><p class="eyebrow">REAL STORIES, BIG IDEAS</p><h2 id="videos-title">Press play.<br /><span>Get curious.</span></h2></div><p>From tiny microbes to sunny cities, every CliDemy episode brings real science to life in a way kids can enjoy.</p></div>
+      <div class="video-grid story-grid">
+        <a class="story-card" href="https://www.youtube.com/watch?v=ZY0RptTTSTs" target="_blank" rel="noopener noreferrer"><span class="story-art"><img src="assets/microbes-forest.jpg" alt="Riya and the cleanup crew in Microbes Forest" loading="lazy" /><span class="story-play" aria-hidden="true">▶</span></span><span class="story-copy"><small>🦠 MICROBE FOREST · EP 00</small><strong>Meet the Cleanup Crew</strong><em>Watch episode ↗</em></span></a>
+        <a class="story-card" href="https://www.youtube.com/watch?v=V8lT4P-3NBM" target="_blank" rel="noopener noreferrer"><span class="story-art"><img src="assets/solar-city.jpg" alt="Riya explores a sunny town with solar panels" loading="lazy" /><span class="story-play" aria-hidden="true">▶</span></span><span class="story-copy"><small>☀️ SOLAR CITY · EP 00</small><strong>Welcome to Solar Power</strong><em>Watch episode ↗</em></span></a>
+        <a class="story-card" href="https://www.youtube.com/watch?v=KUfd8R1_AHU" target="_blank" rel="noopener noreferrer"><span class="story-art"><img src="assets/ev-street.jpg" alt="Riya stands beside a green electric car" loading="lazy" /><span class="story-play" aria-hidden="true">▶</span></span><span class="story-copy"><small>🚙 EV STREET · EP 00</small><strong>All About Electric Cars</strong><em>Watch episode ↗</em></span></a>
+      </div>
+    </section>
+
+    <section class="music-section section" id="music" aria-labelledby="music-title">
+      <div class="music-side"><span class="music-big-note" aria-hidden="true">♫</span><span class="music-orb music-orb-one" aria-hidden="true">☀️</span><span class="music-orb music-orb-two" aria-hidden="true">🌎</span><p class="eyebrow">A LITTLE SOUND, A LOT OF FUN</p><h2 id="music-title">Let's make<br /><span>some music!</span></h2><p>Tap the play lab for little notes, then sing along with our happy Earth tune.</p><div class="music-controls"><button type="button" class="button button-pink" id="song-button" aria-pressed="false"><span aria-hidden="true">♫</span><span class="song-label">Play the Earth song</span></button><button type="button" class="sound-toggle" data-sound-toggle aria-pressed="true"><span aria-hidden="true">🔔</span><span class="sound-toggle-label">Music sounds on</span></button></div><p class="audio-status" id="audio-status" role="status" aria-live="polite">Sound starts when you interact. Use the switch to turn it off.</p></div>
+      <div class="lyrics-card"><span class="lyrics-head">🎵 SING-ALONG LYRICS</span><div class="song-lyrics" aria-label="Earth song lyrics"><p data-lyric="0">Hello sun, hello sky,</p><p data-lyric="1">Watch the little green things grow.</p><p data-lyric="2">Hand in hand, we care each day,</p><p data-lyric="3">Love our Earth in every way!</p></div><span class="lyrics-spark" aria-hidden="true">✳</span></div>
+    </section>
+
+    <section class="quiz-section section" id="quiz" aria-labelledby="quiz-title"><div class="quiz-left"><p class="eyebrow">QUICK QUESTION!</p><h2 id="quiz-title">Time for a<br /><span>tiny quiz.</span></h2><p>What can turn sunshine into electricity?</p><span class="quiz-blob" aria-hidden="true">💡</span></div><div class="quiz-right"><div class="quiz-options" role="group" aria-label="Choose an answer"><button type="button" data-answer="wrong">🌈 <span>A rainbow</span></button><button type="button" data-answer="right">☀️ <span>A solar panel</span></button><button type="button" data-answer="wrong">🍌 <span>A banana</span></button></div><p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite">Choose an answer to find out!</p></div></section>
+
+    <section class="parents-section section" id="parents" aria-labelledby="parents-title"><div class="parents-heading"><p class="eyebrow">FOR GROWN-UPS</p><h2 id="parents-title">Big learning.<br /><span>Little steps.</span></h2><p>CliDemy turns climate science and sustainability into visual stories and short video adventures. Explore together, ask questions and let curiosity lead.</p><a class="button button-dark" href="https://clidemy.com/story/" target="_blank" rel="noopener noreferrer">Read the CliDemy story <span aria-hidden="true">✦</span></a></div><div class="parents-points"><div><span>01</span><strong>Real ideas</strong><p>Topics from nature, energy and clean mobility.</p></div><div><span>02</span><strong>Hopeful stories</strong><p>Friendly characters and solutions children can understand.</p></div><div><span>03</span><strong>Watch together</strong><p>Short episodes that make room for questions and wonder.</p></div></div></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#top" aria-label="CliDemy home"><span class="brand-planet" aria-hidden="true">🌍</span><span><strong><span>Cli</span><em>Demy</em></strong><small>THE CLIMATE ACADEMY</small></span></a><p>Little explorers, big planet. Made for curious minds.</p><div class="footer-links"><a href="#worlds">Explore worlds</a><a href="#play-lab">Play lab</a><a href="#videos">Watch stories</a><a href="#parents">For parents</a><a href="https://www.youtube.com/@CliDemy" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div><small>© 2026 CliDemy · Homepage redesign concept</small></footer>
+</body>
+</html>
