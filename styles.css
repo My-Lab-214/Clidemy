@@ -39,10 +39,12 @@ h1,h2,h3{font-family:var(--display);line-height:1.04;letter-spacing:-.025em}
 .menu-toggle{display:none}
 .hero{position:relative;min-height:800px;min-height:100svh;overflow:hidden;background:#194f4b}
 .hero-media,.hero-shade{position:absolute;inset:0}
-.hero-media video{width:100%;height:100%;object-fit:cover;object-position:center}
-.hero-youtube{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.hero-media video{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-youtube{position:absolute;z-index:1;inset:0;opacity:1;transition:opacity .8s ease;pointer-events:none}
 .hero.youtube-active .hero-youtube{opacity:1}
-.hero-youtube iframe{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%) scale(1.25);border:0;pointer-events:none}
+.hero.youtube-unavailable .hero-youtube{opacity:0}
+.hero-youtube iframe{position:absolute;left:50%;top:50%;display:block;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%) scale(1.25);border:0;pointer-events:none}
+@media(max-width:699px){.hero-youtube{display:none}}
 .hero-shade{background:linear-gradient(90deg,rgba(4,29,39,.84) 0%,rgba(5,32,40,.62) 45%,rgba(5,32,40,.18) 100%),linear-gradient(0deg,rgba(6,34,40,.82),transparent 35%)}
 .hero-content{position:relative;z-index:3;width:min(930px,94%);padding:clamp(135px,18vh,190px) 0 150px max(5vw,24px);color:#fff}
 .hero-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #ffffff69;border-radius:40px;background:#ffffff26;backdrop-filter:blur(10px);font-size:11px;font-weight:800;letter-spacing:.12em}
@@ -236,10 +238,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.04;letter-spacing:-.025em}
 .world-card p{margin:0 0 15px;font-size:14px}
 .world-card .world-content a{margin-top:auto;box-shadow:0 5px 0 #d5b955}
 .world-card:hover .world-content a{transform:translateY(-3px)}
-.world-float,.riya-float{display:grid;place-items:center;position:absolute;z-index:4;width:66px;height:66px;border:3px solid #fff9;border-radius:25px;background:radial-gradient(circle at 30% 22%,#fff9,#ffffff21 48%),linear-gradient(145deg,#fff6a5,#ff9cbd);box-shadow:inset -7px -8px 9px #d85e8440,0 12px 0 #128eaf6b,0 20px 20px #075a7b4d;font-size:34px;line-height:1;animation:float 4.3s ease-in-out infinite;transition:scale .2s,rotate .2s}
-.world-float:hover,.riya-float:hover{scale:1.14;rotate:-8deg}
-.world-float:active,.riya-float:active{scale:.92}
-.world-float.is-popped,.riya-float.is-popped{animation:object-pop .5s ease-out}
+.world-float,.riya-float{display:grid;place-items:center;position:absolute;z-index:4;width:66px;height:66px;border:3px solid #fff9;border-radius:25px;background:radial-gradient(circle at 30% 22%,#fff9,#ffffff21 48%),linear-gradient(145deg,#fff6a5,#ff9cbd);box-shadow:inset -7px -8px 9px #d85e8440,0 12px 0 #128eaf6b,0 20px 20px #075a7b4d;font-size:34px;line-height:1;pointer-events:none}
 .world-float-butterfly{top:95px;left:6%;rotate:-12deg}.world-float-star{top:118px;right:7%;rotate:12deg;animation-delay:-2s}
 .riya-character{position:absolute;inset:0;z-index:2;border:0;background:transparent;animation:riya-button-float 5s ease-in-out infinite;transform-style:preserve-3d;will-change:transform}
 .riya-visual .riya-pose{position:absolute;left:50%;bottom:-35px;height:620px;width:auto;max-width:none;transform:translateX(-50%);animation:none;filter:drop-shadow(0 18px 13px #87664455);transition:opacity .25s ease}
@@ -252,7 +251,6 @@ h1,h2,h3{font-family:var(--display);line-height:1.04;letter-spacing:-.025em}
 @keyframes world-bounce{50%{transform:translateY(-9px) rotate(8deg)}}
 @keyframes riya-button-float{0%,100%{transform:perspective(850px) rotateX(var(--hover-x,0deg)) rotateY(var(--hover-y,0deg)) translateY(0)}50%{transform:perspective(850px) rotateX(var(--hover-x,0deg)) rotateY(var(--hover-y,0deg)) translateY(-9px)}}
 @keyframes riya-jump{0%,100%{transform:perspective(850px) translateY(0) rotateY(0)}30%{transform:perspective(850px) translateY(-38px) rotateY(-8deg)}70%{transform:perspective(850px) translateY(-18px) rotateY(8deg)}}
-@keyframes object-pop{35%{transform:translateY(-23px) scale(1.18) rotate(-12deg)}70%{transform:translateY(3px) scale(.9) rotate(7deg)}}
 @media(max-width:1100px){.world-content{min-height:200px;padding:18px}.world-card h3{font-size:clamp(28px,3vw,38px)}.riya-visual .riya-pose{height:550px}}
 @media(max-width:850px){.world-float{width:48px;height:48px;font-size:26px}.world-float-butterfly{left:2%}.world-float-star{right:2%}.world-card h3{font-size:30px}.world-content{min-height:215px}}
 @media(max-width:700px){.world-float{top:37px;width:45px;height:45px;font-size:24px}.world-float-butterfly{left:2%}.world-float-star{right:2%}.world-card{min-height:0}.world-content{min-height:185px;padding:20px 24px}.world-card h3{font-size:38px}.riya-visual .riya-pose{height:425px;bottom:-20px}}
@@ -347,11 +345,8 @@ h1,h2,h3{font-family:var(--display);line-height:1.04;letter-spacing:-.025em}
 @media(max-width:700px){.welcome-stage #welcome-animation{height:430px}}
 @media(max-width:480px){.welcome-stage #welcome-animation{height:360px}}
 
-/* Extra touchable toys live in the open margins around the content. */
-.float-toy{position:absolute;z-index:2;display:grid;place-items:center;width:76px;height:76px;padding:0;border:4px solid #fff;border-radius:26px;background:radial-gradient(circle at 28% 22%,#fff 0,#ffffff92 14%,transparent 39%),linear-gradient(145deg,#ffe98e,#ff8db5);box-shadow:inset -8px -9px 12px #ac3f8940,0 11px 0 #7d4a9973,0 19px 22px #17364857;font-size:40px;line-height:1;transform-style:preserve-3d;animation:toy-float 5s ease-in-out infinite;transition:scale .2s,rotate .2s;cursor:pointer}
-.float-toy:hover,.float-toy:focus-visible{scale:1.16;rotate:-9deg}
-.float-toy:active{scale:.94}
-.float-toy.is-popped{animation:object-pop .52s ease-out}
+/* Decorative emoji fill open margins without taking focus or reacting to taps. */
+.float-toy{position:absolute;z-index:2;display:grid;place-items:center;width:76px;height:76px;padding:0;border:4px solid #fff;border-radius:26px;background:radial-gradient(circle at 28% 22%,#fff 0,#ffffff92 14%,transparent 39%),linear-gradient(145deg,#ffe98e,#ff8db5);box-shadow:inset -8px -9px 12px #ac3f8940,0 11px 0 #7d4a9973,0 19px 22px #17364857;font-size:40px;line-height:1;pointer-events:none}
 .toy-hero-rainbow{top:24%;right:14%;rotate:-12deg;animation-delay:-1s}
 .toy-hero-planet{top:49%;right:6%;background:radial-gradient(circle at 28% 22%,#fff 0,#ffffff92 14%,transparent 39%),linear-gradient(145deg,#9befff,#8f8aff);animation-delay:-2.3s}
 .toy-hero-star{right:24%;bottom:18%;width:60px;height:60px;font-size:32px;rotate:13deg;animation-delay:-3.2s}
@@ -361,7 +356,6 @@ h1,h2,h3{font-family:var(--display);line-height:1.04;letter-spacing:-.025em}
 .toy-episodes-microbe{right:5%;top:142px;rotate:11deg;background:radial-gradient(circle at 28% 22%,#fff 0,#ffffff92 14%,transparent 39%),linear-gradient(145deg,#c9ffc1,#7cdbbb);animation-delay:-3.5s}
 .toy-videos-light{left:4%;top:26px;width:60px;height:60px;font-size:32px;background:radial-gradient(circle at 28% 22%,#fff 0,#ffffff92 14%,transparent 39%),linear-gradient(145deg,#fff2a0,#ffc06f);animation-delay:-2s}
 .toy-videos-earth{right:4%;top:29px;width:65px;height:65px;font-size:34px;background:radial-gradient(circle at 28% 22%,#fff 0,#ffffff92 14%,transparent 39%),linear-gradient(145deg,#bcf2ff,#7fa8ee);animation-delay:-4s}
-@keyframes toy-float{0%,100%{transform:perspective(550px) rotateX(9deg) translateY(0)}50%{transform:perspective(550px) rotateX(-6deg) translateY(-15px)}}
 @media(max-width:900px){.hero .float-toy{display:none}.float-toy{width:56px;height:56px;border-radius:19px;font-size:29px}.toy-episodes-rocket{left:2%}.toy-episodes-microbe{right:2%}}
 @media(max-width:700px){.toy-welcome-flower{left:auto;right:15px;top:16px}.toy-welcome-leaf{right:10px;bottom:5%}.toy-episodes-rocket,.toy-episodes-microbe{top:16px}.toy-videos-light,.toy-videos-earth{top:14px}}
 @media(max-width:480px){.float-toy{width:44px;height:44px;border-width:3px;border-radius:15px;font-size:24px}.toy-welcome-leaf{display:none}.toy-episodes-rocket{left:12px}.toy-episodes-microbe{right:12px}}
