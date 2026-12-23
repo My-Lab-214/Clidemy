@@ -224,16 +224,6 @@ riyaCharacter?.addEventListener('click', () => {
   riyaJumpTimer = setTimeout(() => riyaCharacter.classList.remove('is-jumping'), 900);
 });
 
-document.querySelectorAll('[data-float-sound]').forEach((object) => {
-  object.addEventListener('click', () => {
-    playChime(object.dataset.floatSound);
-    object.classList.remove('is-popped');
-    void object.offsetWidth;
-    object.classList.add('is-popped');
-    setTimeout(() => object.classList.remove('is-popped'), 520);
-  });
-});
-
 document.querySelectorAll('.world-card').forEach((card) => {
   card.addEventListener('pointerenter', (event) => {
     if (event.pointerType === 'mouse') playChime('hover');
@@ -342,6 +332,7 @@ function loadYoutubeBackground() {
       },
       events: {
         onReady(event) {
+          hero.classList.remove('youtube-unavailable');
           event.target.mute();
           if (!heroMotionPaused && !welcomeActive) {
             event.target.playVideo();
@@ -350,15 +341,18 @@ function loadYoutubeBackground() {
         },
         onStateChange(event) {
           if (event.data === window.YT.PlayerState.PLAYING && !heroMotionPaused && !welcomeActive && window.innerWidth >= 700) {
+            hero.classList.remove('youtube-unavailable');
             hero.classList.add('youtube-active');
-            heroFallback.pause();
             applyHeroSound();
+            heroFallback.play().catch(() => {});
           } else if (event.data === window.YT.PlayerState.PAUSED && hero.classList.contains('youtube-active') && !heroMotionPaused && !welcomeActive) {
+            hero.classList.add('youtube-unavailable');
             hero.classList.remove('youtube-active');
             startFallback();
           }
         },
         onError() {
+          hero.classList.add('youtube-unavailable');
           hero.classList.remove('youtube-active');
           startFallback();
         },
@@ -448,7 +442,11 @@ function stopWelcomeFrames() {
 
 function resumeBackgroundAfterWelcome() {
   if (heroMotionPaused) return;
-  if (window.innerWidth >= 700 && hero.classList.contains('youtube-active') && youtubePlayer?.playVideo) youtubePlayer.playVideo();
+  if (window.innerWidth >= 700 && hero.classList.contains('youtube-active') && youtubePlayer?.playVideo) {
+    applyHeroSound();
+    heroFallback.play().catch(() => {});
+    youtubePlayer.playVideo();
+  }
   else startFallback();
 }
 
