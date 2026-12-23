@@ -250,11 +250,8 @@ document.querySelectorAll('.world-card, .hero-visual').forEach((item) => {
   });
 });
 
-// Start the hero with sound when the browser allows it. If it blocks audible
-// autoplay, keep the video moving silently and unlock sound on a visitor tap.
-// Clidemy's own forest clip remains visible if an embed cannot play.
-const hero = document.querySelector('.hero');
-const heroFallback = document.querySelector('#hero-fallback');
+// The native hero video keeps its picture and sound on one playback clock.
+const heroVideo = document.querySelector('#hero-video');
 const motionToggle = document.querySelector('#motion-toggle');
 const heroSoundToggle = document.querySelector('#hero-sound-toggle');
 const welcomeAudio = document.querySelector('#welcome-audio');
@@ -275,8 +272,6 @@ welcomeFrames.onerror = () => {
   welcomeStatus.textContent = 'Riya’s animation could not load. Please refresh the page.';
 };
 welcomeFrames.src = 'assets/riya-wave-frames.png';
-let youtubePlayer = null;
-let youtubeRequested = false;
 let heroMotionPaused = false;
 let heroSoundEnabled = true;
 let heroSoundNeedsGesture = false;
@@ -285,18 +280,9 @@ let welcomeFrame = null;
 
 function applyHeroSound() {
   const canHearHero = heroSoundEnabled && !heroSoundNeedsGesture && !welcomeActive && !heroMotionPaused;
-  const youtubeVisible = hero.classList.contains('youtube-active') && window.innerWidth >= 700;
-  heroFallback.muted = !canHearHero || youtubeVisible;
-  heroFallback.volume = 0.55;
-  try {
-    if (youtubePlayer?.mute && youtubePlayer?.unMute) {
-      if (canHearHero && youtubeVisible) {
-        youtubePlayer.setVolume(55);
-        youtubePlayer.unMute();
-      } else youtubePlayer.mute();
-    }
-  } catch { /* The local background remains available if YouTube is blocked. */ }
-  heroSoundToggle.setAttribute('aria-pressed', String(heroSoundEnabled && !heroSoundNeedsGesture));
+  heroVideo.muted = !canHearHero;
+  heroVideo.volume = 0.55;
+  heroSoundToggle.setAttribute('aria-pressed', String(canHearHero));
   heroSoundToggle.textContent = !heroSoundEnabled ? '🔊 Turn on video sound' : heroSoundNeedsGesture ? '🔊 Tap for video sound' : '🔇 Turn video sound off';
 }
 
@@ -305,86 +291,26 @@ function updateMotionToggle() {
   motionToggle.textContent = heroMotionPaused ? 'Play background video' : 'Pause background video';
 }
 
-function startFallback() {
-  if (!heroMotionPaused && !welcomeActive && !hero.classList.contains('youtube-active')) {
+function startHero() {
+  if (heroMotionPaused || welcomeActive) return;
+  applyHeroSound();
+  heroVideo.play().catch(() => {
+    if (heroMotionPaused || welcomeActive) return;
+    if (heroSoundEnabled) heroSoundNeedsGesture = true;
     applyHeroSound();
-    heroFallback.play().catch(() => {
-      if (heroMotionPaused || welcomeActive || hero.classList.contains('youtube-active')) return;
-      if (heroSoundEnabled) heroSoundNeedsGesture = true;
-      applyHeroSound();
-      heroFallback.play().catch(() => {});
-    });
-  }
-}
-
-function loadYoutubeBackground() {
-  if (youtubeRequested) return;
-  youtubeRequested = true;
-  window.onYouTubeIframeAPIReady = () => {
-    youtubePlayer = new window.YT.Player('hero-youtube-player', {
-      host: 'https://www.youtube-nocookie.com',
-      videoId: 'ZY0RptTTSTs',
-      playerVars: {
-        autoplay: 1, mute: 1, controls: 0, loop: 1, playlist: 'ZY0RptTTSTs',
-        playsinline: 1, rel: 0, modestbranding: 1, vq: 'hd1080',
-        cc_load_policy: 0, iv_load_policy: 3,
-        origin: window.location.origin,
-      },
-      events: {
-        onReady(event) {
-          hero.classList.remove('youtube-unavailable');
-          event.target.mute();
-          if (!heroMotionPaused && !welcomeActive) {
-            event.target.playVideo();
-            event.target.setPlaybackQuality?.('hd1080');
-          }
-        },
-        onStateChange(event) {
-          if (event.data === window.YT.PlayerState.PLAYING && !heroMotionPaused && !welcomeActive && window.innerWidth >= 700) {
-            hero.classList.remove('youtube-unavailable');
-            hero.classList.add('youtube-active');
-            applyHeroSound();
-            heroFallback.play().catch(() => {});
-          } else if (event.data === window.YT.PlayerState.PAUSED && hero.classList.contains('youtube-active') && !heroMotionPaused && !welcomeActive) {
-            hero.classList.add('youtube-unavailable');
-            hero.classList.remove('youtube-active');
-            startFallback();
-          }
-        },
-        onError() {
-          hero.classList.add('youtube-unavailable');
-          hero.classList.remove('youtube-active');
-          startFallback();
-        },
-      },
-    });
-  };
-  const script = document.createElement('script');
-  script.src = 'https://www.youtube.com/iframe_api';
-  script.async = true;
-  script.onerror = startFallback;
-  document.head.append(script);
+    heroVideo.play().catch(() => {});
+  });
 }
 
 updateMotionToggle();
 applyHeroSound();
-if (heroMotionPaused) heroFallback.pause();
-else {
-  startFallback();
-  if (window.innerWidth >= 700) loadYoutubeBackground();
-}
+startHero();
 
 motionToggle.addEventListener('click', () => {
   heroMotionPaused = !heroMotionPaused;
   updateMotionToggle();
-  if (heroMotionPaused) {
-    heroFallback.pause();
-    youtubePlayer?.pauseVideo();
-  } else if (!welcomeActive) {
-    startFallback();
-    if (window.innerWidth >= 700 && !youtubeRequested) loadYoutubeBackground();
-    if (window.innerWidth >= 700) youtubePlayer?.playVideo();
-  }
+  if (heroMotionPaused) heroVideo.pause();
+  else startHero();
   applyHeroSound();
 });
 
@@ -396,32 +322,21 @@ heroSoundToggle.addEventListener('click', () => {
   if (heroSoundEnabled && heroMotionPaused) {
     heroMotionPaused = false;
     updateMotionToggle();
-    if (!welcomeActive) {
-      startFallback();
-      if (window.innerWidth >= 700) youtubePlayer?.playVideo();
-    }
   }
   applyHeroSound();
-  if (heroSoundEnabled && !heroMotionPaused && !welcomeActive) {
-    if (hero.classList.contains('youtube-active')) youtubePlayer?.playVideo();
-    else startFallback();
-  }
+  if (!heroMotionPaused && !welcomeActive) startHero();
 });
 
 function unlockHeroSound(event) {
   if (!heroSoundNeedsGesture || !heroSoundEnabled || (event.target instanceof Element && event.target.closest('#hero-sound-toggle, #motion-toggle, #welcome-play, #song-button'))) return;
   heroSoundNeedsGesture = false;
   applyHeroSound();
-  if (!heroMotionPaused && !welcomeActive) {
-    if (hero.classList.contains('youtube-active')) youtubePlayer?.playVideo();
-    else startFallback();
-  }
+  startHero();
 }
 document.addEventListener('pointerdown', unlockHeroSound, {capture: true});
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Enter' || event.key === ' ') unlockHeroSound(event);
 }, {capture: true});
-
 // The welcome uses transparent frames from the supplied MP4. Its extracted audio
 // is the playback clock, so the visible wave and sound always pause together.
 function drawWelcomeFrame() {
@@ -442,12 +357,7 @@ function stopWelcomeFrames() {
 
 function resumeBackgroundAfterWelcome() {
   if (heroMotionPaused) return;
-  if (window.innerWidth >= 700 && hero.classList.contains('youtube-active') && youtubePlayer?.playVideo) {
-    applyHeroSound();
-    heroFallback.play().catch(() => {});
-    youtubePlayer.playVideo();
-  }
-  else startFallback();
+  startHero();
 }
 
 welcomePlay?.addEventListener('click', async () => {
@@ -471,16 +381,14 @@ welcomePlay?.addEventListener('click', async () => {
 
 welcomeAudio?.addEventListener('play', () => {
   welcomeActive = true;
-  heroFallback.pause();
-  youtubePlayer?.pauseVideo();
+  heroVideo.pause();
   applyHeroSound();
   welcomeStatus.textContent = 'Starting Riya’s welcome…';
 });
 
 welcomeAudio?.addEventListener('playing', () => {
   welcomeActive = true;
-  heroFallback.pause();
-  youtubePlayer?.pauseVideo();
+  heroVideo.pause();
   applyHeroSound();
   welcomeAnimation.style.backgroundPosition = '0% 0%';
   delete welcomeAnimation.dataset.frame;
@@ -527,15 +435,4 @@ welcomeAudio?.addEventListener('ended', () => {
   welcomePlay.textContent = '👋 Hi Riya again!';
   welcomePlay.setAttribute('aria-pressed', 'false');
   welcomeStatus.textContent = 'Riya finished her welcome.';
-});
-
-window.addEventListener('resize', () => {
-  if (!heroMotionPaused && !welcomeActive && window.innerWidth >= 700 && !youtubeRequested) loadYoutubeBackground();
-  if (window.innerWidth < 700 && hero.classList.contains('youtube-active')) {
-    hero.classList.remove('youtube-active');
-    youtubePlayer?.pauseVideo();
-    startFallback();
-  }
-  if (window.innerWidth >= 700 && !heroMotionPaused && !welcomeActive && youtubePlayer?.playVideo && !hero.classList.contains('youtube-active')) youtubePlayer.playVideo();
-  applyHeroSound();
 });
